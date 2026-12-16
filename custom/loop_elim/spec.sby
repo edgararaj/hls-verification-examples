@@ -1,0 +1,21 @@
+[tasks]
+bmc
+
+[options]
+bmc:   mode bmc
+bmc:   depth 20
+
+[engines]
+bmc:   smtbmc yices
+
+[script]
+read_verilog -formal spec.v
+read_verilog -formal gold.v
+read_verilog -formal tb.v
+prep -top tb
+
+[files]
+spec.v
+gold.v
+tb.v
+
