@@ -2,6 +2,12 @@
 
 A collection of examples and experiments exploring the functional equivalence between high-level C/C++ specifications and their corresponding RTL implementations generated through High-Level Synthesis (HLS).
 
+## Examples
+
+- **CHStone**: A collection of 13 examples for high-level synthesis (HLS) of C programs.
+  - `dfadd` (verified)
+- **custom**: Custom-made examples focusing on basic compiler optimizations, such as loop elimination and nested-if merging.
+
 ## Functional Equivalence
 
 All examples shown here aim to prove the functional equivalence between RTL synthesized from a C specification by Bambu HLS and a custom, hand-written gold reference based directly on that specification.

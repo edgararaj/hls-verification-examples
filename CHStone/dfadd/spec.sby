@@ -1,0 +1,25 @@
+[tasks]
+bmc
+
+[options]
+bmc: mode bmc
+bmc: depth 8
+
+[engines]
+bmc: smtbmc bitwuzla
+
+[script]
+read_verilog -formal spec.v
+read_verilog -formal gold.v
+read_verilog -formal tb.v
+prep -top tb
+
+[files]
+spec.v
+gold.v
+tb.v
+array.mem
+array_ref_428599.mem
+array_ref_428685.mem
+array_ref_428960.mem
+array_ref_428736.mem
