@@ -1,6 +1,6 @@
 # HLS Verification Examples
 
-A collection of examples and experiments exploring the functional equivalence between high-level C/C++ specifications and their corresponding RTL implementations generated through High-Level Synthesis (HLS).
+A collection of examples and experiments exploring the sequential equivalence between high-level C/C++ specifications and their corresponding RTL implementations generated through High-Level Synthesis (HLS).
 
 ## Examples
 
@@ -8,9 +8,9 @@ A collection of examples and experiments exploring the functional equivalence be
   - `dfadd` (verified)
 - **custom**: Custom-made examples focusing on basic compiler optimizations, such as loop elimination and nested-if merging.
 
-## Functional Equivalence
+## Sequential Equivalence
 
-All examples shown here aim to prove the functional equivalence between RTL synthesized from a C specification by Bambu HLS and a custom, hand-written gold reference based directly on that specification.
+All examples shown here aim to prove the sequential equivalence between RTL synthesized from a C specification by Bambu HLS and a custom, hand-written gold reference based directly on that specification.
 The specific property being checked is:
 ```verilog
 if (done_g && done_r) begin
@@ -22,4 +22,5 @@ Here, `done_g` and `done_r` indicate whether the circuits have completed, `final
 
 ## TODOS
 
-- Consider cases where one of the circuits may not terminate, as in `custom/infinite_loop_even_n`. This example contains a subtle bug in the gold reference that causes it not to terminate for even values of `n`, making the functional-equivalence property above vacuously true.
+- Consider cases where one of the circuits may not terminate, as in `custom/infinite_loop_even_n`. This example contains a subtle bug in the gold reference that causes it not to terminate for even values of `n`, making the sequential equivalence property above vacuously true.
+
