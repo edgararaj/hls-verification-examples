@@ -20,6 +20,15 @@ end
 ```
 Here, `done_g` and `done_r` indicate whether the circuits have completed, `final_wd_g` and `final_wd_d` represent their final memory states, and `ret_g` and `ret_r` are their return values.
 
+## File Glossary
+
+Inside each example directory, you will find the following files:
+- **`spec.c`**: C specification of the algorithm.
+- **`spec.v`**: RTL implementation synthesized from the C specification.
+- **`gold.v`**: Gold reference RTL, manually or automatically derived from the C specification (currently generated using GenAI).
+- **`spec.sby`**: SymbiYosys (SBY) configuration file.
+- **`tb.v`**: Verification harness containing the product circuit (miter) of the gold and DUT implementations, together with the assertions defining the sequential equivalence property.
+
 ## TODOS
 
 - Consider cases where one of the circuits may not terminate, as in `custom/infinite_loop_even_n`. This example contains a subtle bug in the gold reference that causes it not to terminate for even values of `n`, making the sequential equivalence property above vacuously true.
